@@ -1,89 +1,76 @@
 <!DOCTYPE html>
 <html lang="zh">
-<head><meta charset="UTF-8">
+<head>
 <meta charset="UTF-8">
-<title>7天日本旅行攻略（高级版）</title>
+<title>Japan Travel App（稳定地图版）</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f7fb;
-    color: #333;
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI";
+    background:#0b1220;
+    color:white;
 }
 
-header {
-    background: linear-gradient(120deg, #ff416c, #ff4b2b);
-    color: white;
-    padding: 60px 20px;
-    text-align: center;
+header{
+    padding:25px;
+    text-align:center;
+    background:linear-gradient(120deg,#ff416c,#ff4b2b);
 }
 
-.container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 15px;
-}
+/* 页面 */
+.page{display:none;padding:20px;}
+.active{display:block;}
 
 /* 卡片 */
-.card {
-    background: white;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    overflow: hidden;
-}
-
-.card-header {
-    padding: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    background: #fff0f3;
-    cursor: pointer;
-}
-
-.card-content {
-    padding: 15px;
-    display: none;
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:14px;
+    margin:12px 0;
+    padding:15px;
 }
 
 /* 按钮 */
-.btn {
-    display: inline-block;
-    padding: 8px 12px;
-    margin-top: 8px;
-    background: #ff416c;
-    color: white;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 12px;
+    background:#ff4b2b;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
 }
 
-.btn:hover {
-    background: #e6385c;
+/* 底部导航 */
+.nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    display:flex;
+    background:#111827;
 }
 
-/* 预算区 */
-.budget {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 30px;
+.nav div{
+    flex:1;
+    text-align:center;
+    padding:12px;
+    cursor:pointer;
+    color:#aaa;
 }
 
-input {
-    padding: 8px;
-    margin: 5px;
-    width: 120px;
+.nav .on{
+    color:white;
+    background:#1f2937;
 }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    background: #222;
-    color: #aaa;
-    margin-top: 40px;
+/* 输入 */
+input{
+    padding:10px;
+    margin:5px;
+    width:120px;
 }
 </style>
 </head>
@@ -91,101 +78,146 @@ footer {
 <body>
 
 <header>
-    <h1>🇯🇵 7天日本旅行高级攻略</h1>
-    <p>东京 · 箱根 · 京都 · 大阪（含预算 & 地图）</p >
+<h2>🇯🇵 Japan Travel App（稳定地图版）</h2>
 </header>
 
-<div class="container">
+<!-- 首页 -->
+<div id="home" class="page active">
+<h3>📍 推荐行程</h3>
+<div class="card">东京 3日游</div>
+<div class="card">箱根温泉</div>
+<div class="card">京都古都</div>
+<div class="card">大阪美食</div>
+</div>
 
-<!-- DAY -->
+<!-- 行程 -->
+<div id="plan" class="page">
+<h3>📅 7天行程</h3>
+
 <div class="card">
-    <div class="card-header">第1天：抵达东京 ✈️</div>
-    <div class="card-content">
-        <p>酒店：新宿 / 涩谷</p >
-        <a class="btn" target="_blank" href=" ">查看地图</a >
-    </div>
+Day1｜东京（新宿）
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Shinjuku+Station">
+打开新宿地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第2天：东京市区 🏙️</div>
-    <div class="card-content">
-        <p>涩谷 · 原宿 · 明治神宫</p >
-        <a class="btn" target="_blank" href="https://www.google.com/maps/search/Shibuya+Tokyo">涩谷地图</a >
-    </div>
+Day2｜涩谷
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Shibuya+Scramble+Square">
+打开涩谷地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第3天：东京深度 🎌</div>
-    <div class="card-content">
-        <p>浅草寺 · 秋叶原 · 晴空塔</p >
-    </div>
+Day3｜浅草寺
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Senso-ji">
+打开浅草寺地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第4天：箱根温泉 ♨️</div>
-    <div class="card-content">
-        <p>富士山 · 芦之湖 · 温泉酒店</p >
-    </div>
+Day4｜箱根
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Hakone">
+打开箱根地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第5天：京都古都 🏯</div>
-    <div class="card-content">
-        <p>清水寺 · 伏见稻荷 · 祇园</p >
-    </div>
+Day5｜京都清水寺
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Kiyomizu-dera">
+打开清水寺地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第6天：大阪美食 🍜</div>
-    <div class="card-content">
-        <p>道顿堀 · 大阪城 · 心斋桥</p >
-    </div>
+Day6｜大阪道顿堀
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Dotonbori">
+打开大阪地图
+</a >
 </div>
 
 <div class="card">
-    <div class="card-header">第7天：返程 ✈️</div>
-    <div class="card-content">
-        <p>自由活动 + 机场</p >
-    </div>
+Day7｜成田机场
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Narita+International+Airport">
+打开机场地图
+</a >
+</div>
+
+</div>
+
+<!-- 地图 -->
+<div id="map" class="page">
+<h3>🗺️ 快捷地图</h3>
+
+<div class="card">
+东京
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Tokyo">
+打开地图
+</a >
+</div>
+
+<div class="card">
+大阪
+<br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/place/Osaka">
+打开地图
+</a >
+</div>
 </div>
 
 <!-- 预算 -->
-<div class="budget">
-    <h2>💰 旅行预算计算器</h2>
+<div id="budget" class="page">
+<h3>💰 预算计算器</h3>
 
-    <p>输入天数 & 每天花费：</p >
+<input id="days" placeholder="天数">
+<input id="cost" placeholder="每日花费">
+<button onclick="calc()">计算</button>
 
-    <input id="days" placeholder="天数" />
-    <input id="cost" placeholder="每天花费(¥)" />
-    <button onclick="calc()">计算</button>
-
-    <h3 id="result"></h3>
+<h3 id="result"></h3>
 </div>
 
+<!-- 底部导航 -->
+<div class="nav">
+<div class="on" onclick="show('home')">首页</div>
+<div onclick="show('plan')">行程</div>
+<div onclick="show('map')">地图</div>
+<div onclick="show('budget')">预算</div>
 </div>
-
-<footer>
-© 2026 Japan Travel Pro
-</footer>
 
 <script>
-// 折叠功能
-document.querySelectorAll(".card-header").forEach(el => {
-    el.addEventListener("click", () => {
-        let c = el.nextElementSibling;
-        c.style.display = (c.style.display === "block") ? "none" : "block";
+function show(id){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
     });
-});
+    document.getElementById(id).classList.add("active");
 
-// 预算计算
-function calc() {
-    let d = document.getElementById("days").value;
-    let c = document.getElementById("cost").value;
+    document.querySelectorAll(".nav div").forEach(b=>{
+        b.classList.remove("on");
+    });
+    event.target.classList.add("on");
+}
 
-    let total = Number(d) * Number(c);
-
-    document.getElementById("result").innerText =
-        "总预算：¥" + total;
+function calc(){
+    let d=document.getElementById("days").value;
+    let c=document.getElementById("cost").value;
+    document.getElementById("result").innerText="总预算 ¥"+(d*c);
 }
 </script>
 
